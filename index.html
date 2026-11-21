@@ -57,6 +57,10 @@ button:hover{filter:brightness(1.08)}
 .lock{margin-top:14px;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
 .lock strong{display:block;font-size:.92rem}
 .lock p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.wide{grid-column:1/-1}
+.duo{display:grid;gap:0 14px;grid-template-columns:1fr}
+@media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}
+.tipe{display:inline-block;background:var(--soft);border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px;font-weight:700;margin:4px 0}
 footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max-width:60ch;margin-inline:auto}
 </style>
 </head>
@@ -94,6 +98,95 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max
         <button type="submit">Lihat hasil tanggal lahirku</button>
       </form>
       <div class="result" id="r-lahir" hidden></div>
+    </section>
+  
+        <section class="card wide" aria-labelledby="t-gabung">
+      <h2 id="t-gabung">Bedah Nama + Tanggal Lahir</h2>
+      <p class="sub">Gabungkan keduanya untuk gambaran yang lebih utuh: Expression, Soul Urge, Life Path, dan Personal Year.</p>
+      <form id="f-gabung" novalidate>
+        <div class="duo">
+          <div>
+            <label for="g-nama">Nama lengkap</label>
+            <input id="g-nama" type="text" autocomplete="off" placeholder="Sesuai akta atau KTP">
+          </div>
+          <div>
+            <label for="g-tgl">Tanggal lahir</label>
+            <input id="g-tgl" type="date">
+          </div>
+        </div>
+        <p class="err" id="e-gabung" role="alert"></p>
+        <button type="submit">Lihat hasil gabungan</button>
+      </form>
+      <div class="result" id="r-gabung" hidden></div>
+    </section>
+
+    <section class="card wide" aria-labelledby="t-cocok">
+      <h2 id="t-cocok">Cek Kecocokan Dua Nama</h2>
+      <p class="sub">Isi dua nama, lihat bagaimana angka kalian saling berinteraksi.</p>
+      <form id="f-cocok" novalidate>
+        <div class="duo">
+          <div>
+            <label for="nama1">Nama pertama</label>
+            <input id="nama1" type="text" autocomplete="off" placeholder="Nama lengkap">
+          </div>
+          <div>
+            <label for="nama2">Nama kedua</label>
+            <input id="nama2" type="text" autocomplete="off" placeholder="Nama lengkap">
+          </div>
+        </div>
+        <p class="err" id="e-cocok" role="alert"></p>
+        <button type="submit">Lihat kecocokan kami</button>
+      </form>
+      <div class="result" id="r-cocok" hidden></div>
+    </section>
+  
+    <section class="card wide" aria-labelledby="t-cocok2">
+      <h2 id="t-cocok2">Cek Kecocokan Dua Tanggal Lahir</h2>
+      <p class="sub">Isi dua tanggal lahir. Nama panggilan boleh dikosongkan atau samaran.</p>
+      <form id="f-cocok2" novalidate>
+        <div class="duo">
+          <div>
+            <label for="al1">Nama panggilan pertama (opsional)</label>
+            <input id="al1" type="text" autocomplete="off" placeholder="Boleh samaran">
+            <label for="tg1">Tanggal lahir pertama</label>
+            <input id="tg1" type="date">
+          </div>
+          <div>
+            <label for="al2">Nama panggilan kedua (opsional)</label>
+            <input id="al2" type="text" autocomplete="off" placeholder="Boleh samaran">
+            <label for="tg2">Tanggal lahir kedua</label>
+            <input id="tg2" type="date">
+          </div>
+        </div>
+        <p class="err" id="e-cocok2" role="alert"></p>
+        <button type="submit">Lihat kecocokan tanggal lahir</button>
+      </form>
+      <div class="result" id="r-cocok2" hidden></div>
+    </section>
+  
+    <section class="card wide" aria-labelledby="t-gabung2">
+      <h2 id="t-gabung2">Bedah Nama + Tanggal Lahir 2 Orang</h2>
+      <p class="sub">Isi nama lengkap dan tanggal lahir dua orang untuk melihat kecocokan dari kedua sisi.</p>
+      <form id="f-gabung2" novalidate>
+        <div class="duo">
+          <div>
+            <label for="d-nama1">Nama lengkap pertama</label>
+            <input id="d-nama1" type="text" autocomplete="off" placeholder="Sesuai akta atau KTP">
+            <label for="d-tgl1">Tanggal lahir pertama</label>
+            <input id="d-tgl1" type="date">
+          </div>
+          <div>
+            <label for="d-nama2">Nama lengkap kedua</label>
+            <input id="d-nama2" type="text" autocomplete="off" placeholder="Sesuai akta atau KTP">
+            <label for="d-tgl2">Tanggal lahir kedua</label>
+            <input id="d-tgl2" type="date">
+          </div>
+        </div>
+        <p class="hint">Gunakan nama asli lengkap kedua orang agar hasilnya sesuai.</p>
+        <p class="err" id="e-gabung2" role="alert"></p>
+        <button type="submit">Lihat kecocokan lengkap</button>
+      </form>
+      <div class="result" id="r-gabung2" hidden></div>
     </section>
   </main>
 
@@ -248,6 +341,124 @@ document.getElementById("f-lahir").addEventListener("submit",function(e){
 });
 
 document.getElementById("tgl").max = new Date().toISOString().split("T")[0];
+
+var GRUP={1:0,5:0,7:0,2:1,4:1,8:1,3:2,6:2,9:2,11:1,22:1,33:2};
+
+document.getElementById("f-cocok").addEventListener("submit",function(e){
+  e.preventDefault();
+  var a=document.getElementById("nama1").value.trim();
+  var b=document.getElementById("nama2").value.trim();
+  var err=document.getElementById("e-cocok");
+  var out=document.getElementById("r-cocok");
+  var ra=nameNumbers(a), rb=nameNumbers(b);
+  if(!ra||!rb){err.textContent="Isi kedua nama dengan huruf, minimal 2 huruf.";out.hidden=true;return;}
+  err.textContent="";
+  var ea=ra.expr, eb=rb.expr, rel=reduce(ea+eb), tipe, teks;
+  if(ea===eb){
+    tipe="Sangat serupa";
+    teks="Kalian punya pola yang sama. Mudah saling paham, tapi bisa mengulang kelemahan yang sama.";
+  }else if(GRUP[ea]===GRUP[eb]){
+    tipe="Selaras alami";
+    teks="Cara pandang kalian searah, jadi komunikasi cenderung mengalir.";
+  }else{
+    tipe="Saling melengkapi";
+    teks="Cara kalian berbeda, dan justru bisa saling mengisi kalau mau saling mendengar.";
+  }
+  var fa=esc(a.split(/\s+/)[0]), fb=esc(b.split(/\s+/)[0]);
+  var html='<p class="who">'+esc(a)+' dan '+esc(b)+'</p>'+
+    row(ea,EXPR,"Expression "+fa)+
+    row(eb,EXPR,"Expression "+fb)+
+    '<p class="sec">Hubungan kalian</p>'+
+    '<span class="tipe">'+tipe+'</span><p>'+teks+'</p>'+
+    row(rel,EXPR,"Angka hubungan")+
+    teaser("Cara berkomunikasi yang cocok, potensi gesekan, dan saran praktis untuk kalian berdua.",
+           "Ini baru gambaran singkat. Versi lengkap membacanya lebih dalam dan praktis.");
+  show(out,html);
+});
+
+var LP2={};for(var k in LP){LP2[k]=[LP[k][0],LP[k][1].replace("Jalan hidupmu","Jalan hidup")];}
+function hubungan(a,b){
+  if(a===b) return ["Sangat serupa","Kalian punya pola yang sama. Mudah saling paham, tapi bisa mengulang kelemahan yang sama."];
+  if(GRUP[a]===GRUP[b]) return ["Selaras alami","Cara pandang kalian searah, jadi komunikasi cenderung mengalir."];
+  return ["Saling melengkapi","Cara kalian berbeda, dan justru bisa saling mengisi kalau mau saling mendengar."];
+}
+
+document.getElementById("f-cocok2").addEventListener("submit",function(e){
+  e.preventDefault();
+  var t1=document.getElementById("tg1").value, t2=document.getElementById("tg2").value;
+  var a1=document.getElementById("al1").value.trim(), a2=document.getElementById("al2").value.trim();
+  var err=document.getElementById("e-cocok2");
+  var out=document.getElementById("r-cocok2");
+  if(!t1||!t2){err.textContent="Pilih kedua tanggal lahir terlebih dahulu.";out.hidden=true;return;}
+  err.textContent="";
+  var p=t1.split("-").map(Number), q=t2.split("-").map(Number);
+  var la=lifePath(p[2],p[1],p[0]), lb=lifePath(q[2],q[1],q[0]);
+  var rel=reduce(la+lb), h=hubungan(la,lb);
+  var n1=a1?esc(a1):"Orang pertama", n2=a2?esc(a2):"Orang kedua";
+  var html='<p class="who">'+n1+' dan '+n2+'</p>'+
+    row(la,LP2,"Life Path "+n1)+
+    row(lb,LP2,"Life Path "+n2)+
+    '<p class="sec">Hubungan kalian</p>'+
+    '<span class="tipe">'+h[0]+'</span><p>'+h[1]+'</p>'+
+    row(rel,LP2,"Angka hubungan")+
+    teaser("Cara berkomunikasi yang cocok, potensi gesekan, dan ritme tahun kalian berdua.",
+           "Ini baru gambaran singkat. Versi lengkap membacanya lebih dalam dan praktis.");
+  show(out,html);
+});
+document.getElementById("tg1").max = new Date().toISOString().split("T")[0];
+document.getElementById("tg2").max = new Date().toISOString().split("T")[0];
+
+$g=function(id){return document.getElementById(id);};
+
+$g("f-gabung").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nama=$g("g-nama").value.trim(), tgl=$g("g-tgl").value;
+  var err=$g("e-gabung"), out=$g("r-gabung");
+  var n=nameNumbers(nama);
+  if(!n){err.textContent="Isi nama lengkap dengan huruf, minimal 2 huruf.";out.hidden=true;return;}
+  if(!tgl){err.textContent="Pilih tanggal lahir terlebih dahulu.";out.hidden=true;return;}
+  err.textContent="";
+  var p=tgl.split("-").map(Number), yr=new Date().getFullYear();
+  var html='<p class="who">'+esc(nama)+'</p>'+
+    row(n.expr,EXPR,"Expression")+
+    (n.soul?row(n.soul,SOUL,"Soul Urge"):"")+
+    row(lifePath(p[2],p[1],p[0]),LP,"Life Path")+
+    '<p class="sec">Siklus tahunmu</p>'+
+    row(personalYear(p[2],p[1],yr),PY,"Tahun "+yr,true)+
+    row(personalYear(p[2],p[1],yr+1),PY,"Tahun "+(yr+1),true)+
+    teaser("Cara keempat angkamu saling memengaruhi, kekuatan utama, tantangan, dan langkah praktis untukmu.",
+           "Ini baru gambaran singkat. Versi lengkap menggabungkan semuanya dalam satu laporan.");
+  show(out,html);
+});
+
+$g("f-gabung2").addEventListener("submit",function(e){
+  e.preventDefault();
+  var a=$g("d-nama1").value.trim(), b=$g("d-nama2").value.trim();
+  var t1=$g("d-tgl1").value, t2=$g("d-tgl2").value;
+  var err=$g("e-gabung2"), out=$g("r-gabung2");
+  var na=nameNumbers(a), nb=nameNumbers(b);
+  if(!na||!nb){err.textContent="Isi kedua nama dengan huruf, minimal 2 huruf.";out.hidden=true;return;}
+  if(!t1||!t2){err.textContent="Pilih kedua tanggal lahir terlebih dahulu.";out.hidden=true;return;}
+  err.textContent="";
+  var p=t1.split("-").map(Number), q=t2.split("-").map(Number);
+  var la=lifePath(p[2],p[1],p[0]), lb=lifePath(q[2],q[1],q[0]);
+  var hn=hubungan(na.expr,nb.expr), hl=hubungan(la,lb);
+  var fa=esc(a.split(/\s+/)[0]), fb=esc(b.split(/\s+/)[0]);
+  var html='<p class="who">'+esc(a)+' dan '+esc(b)+'</p>'+
+    row(na.expr,EXPR,"Expression "+fa,true)+
+    row(la,LP2,"Life Path "+fa,true)+
+    row(nb.expr,EXPR,"Expression "+fb,true)+
+    row(lb,LP2,"Life Path "+fb,true)+
+    '<p class="sec">Hubungan kalian</p>'+
+    '<p><strong>Dari nama:</strong> <span class="tipe">'+hn[0]+'</span><br>'+hn[1]+'</p>'+
+    '<p><strong>Dari tanggal lahir:</strong> <span class="tipe">'+hl[0]+'</span><br>'+hl[1]+'</p>'+
+    row(reduce(na.expr+nb.expr),EXPR,"Angka hubungan nama",true)+
+    row(reduce(la+lb),LP2,"Angka hubungan tanggal lahir",true)+
+    teaser("Cara berkomunikasi yang cocok, potensi gesekan, dan ritme tahun kalian berdua, dibaca dari nama dan tanggal lahir sekaligus.",
+           "Ini baru gambaran singkat. Versi lengkap menggabungkan semuanya dalam satu laporan untuk kalian berdua.");
+  show(out,html);
+});
+$g("g-tgl").max=$g("d-tgl1").max=$g("d-tgl2").max=new Date().toISOString().split("T")[0];
 </script>
 </body>
 </html>
