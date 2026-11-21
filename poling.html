@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Poling | F11 Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#12223F;--muted:#51607D;--brand:#1D4ED8;--brand-ink:#FFFFFF;--gold:#F29A3A;--line:#CBD6E8;--soft:#E3ECFB}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.5}
+body{padding:14px}
+h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.3rem;line-height:1.2;margin:0 0 4px}
+.sub{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+.popt{display:flex;gap:10px;align-items:center;margin:8px 0;font-weight:600;font-size:.95rem;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.popt input{width:auto;margin:0;flex:none;accent-color:var(--brand)}
+.popt:has(input:checked){border-color:var(--brand);background:var(--soft)}
+button{font:inherit;font-weight:700;width:100%;margin-top:12px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand);margin-top:8px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:#C2410C;font-size:.9rem;margin:8px 0 0;min-height:1.2em}
+.who{font-weight:700;margin:0 0 2px}
+.hrow{margin:12px 0}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.93rem}
+.top span:last-child{white-space:nowrap}
+.bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--gold);border-radius:999px;transition:width .5s}
+.mine .fill{background:var(--brand)}
+.mine .top{color:var(--brand)}
+.tot{color:var(--muted);font-size:.86rem;margin:8px 0 0}
+.demo{background:var(--soft);border:1.5px dashed var(--gold);border-radius:10px;padding:8px 12px;font-size:.86rem;margin:0 0 8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h2>Analisa apa yang paling kamu cari?</h2>
+<p class="sub">Pilih satu. Hasilnya membantu kami menentukan produk mana yang dikerjakan lebih dulu.</p>
+<form id="f" novalidate>
+  <div id="opsi"></div>
+  <p class="err" id="err" role="alert"></p>
+  <button type="submit" id="kirim">Kirim pilihanku</button>
+  <button type="button" class="ghost" id="lihat">Lihat hasil saja</button>
+</form>
+<div id="hasil" hidden></div>
+
+<script>
+// GANTI kedua alamat ini dengan URL webhook Make.com milikmu
+var POLL_VOTE  = "GANTI_URL_WEBHOOK_SUARA";   // menerima suara (POST)
+var POLL_HASIL = "GANTI_URL_WEBHOOK_HASIL";   // mengembalikan JSON jumlah suara (GET)
+var POLL_OPSI = [
+  {id:"gabung",      label:"Bedah Nama + Tanggal Lahir (lengkap)"},
+  {id:"cocok-orang", label:"Kecocokan 2 Orang (nama + tanggal lahir)"},
+  {id:"cocok-nama",  label:"Kecocokan 2 Nama"},
+  {id:"cocok-tgl",   label:"Kecocokan 2 Tanggal Lahir"},
+  {id:"py2027",      label:"Personal Year 2027"}
+];
+var KEY = "f11-poling-pilihan";
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function aktif(u){return u.indexOf("GANTI")!==0;}
+function simpan(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+function baca(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+
+$("opsi").innerHTML=POLL_OPSI.map(function(o){
+  return '<label class="popt"><input type="radio" name="poling" value="'+o.id+'"><span>'+esc(o.label)+'</span></label>';
+}).join("");
+
+function normal(data){
+  var c={},i,k;
+  POLL_OPSI.forEach(function(o){c[o.id]=0;});
+  if(Array.isArray(data)){
+    for(i=0;i<data.length;i++){k=data[i].pilihan||data[i].id;if(k in c)c[k]+=Number(data[i].jumlah||1);}
+  }else if(data&&typeof data==="object"){
+    POLL_OPSI.forEach(function(o){c[o.id]=Number(data[o.id])||0;});
+  }
+  return c;
+}
+function ambil(){
+  return fetch(POLL_HASIL).then(function(r){if(!r.ok)throw new Error("x");return r.json();}).then(normal);
+}
+function tampil(c,mine,demo){
+  var out=$("hasil"),html="";
+  if(demo)html+='<p class="demo">Contoh tampilan. Angka di bawah bukan hasil sebenarnya.</p>';
+  if(!c){out.innerHTML=html+'<p>Terima kasih, suaramu sudah tercatat.</p>';out.hidden=false;return;}
+  var total=0;POLL_OPSI.forEach(function(o){total+=c[o.id];});
+  html+='<p class="who">Hasil sementara</p>';
+  POLL_OPSI.forEach(function(o){
+    var n=c[o.id],pct=total?Math.round(n*100/total):0;
+    html+='<div class="hrow'+(o.id===mine?' mine':'')+'"><div class="top"><span>'+esc(o.label)+(o.id===mine?' (pilihanmu)':'')+'</span><span>'+pct+'%</span></div>'+
+      '<div class="bar" role="img" aria-label="'+pct+' persen"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+  });
+  html+='<p class="tot">Total '+total+' suara</p>';
+  out.innerHTML=html;out.hidden=false;
+}
+
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var err=$("err"),btn=$("kirim");
+  var sel=document.querySelector('input[name="poling"]:checked');
+  if(!sel){err.textContent="Pilih salah satu dulu.";return;}
+  if(!aktif(POLL_VOTE)){err.textContent="Poling belum aktif. Coba lagi nanti.";return;}
+  err.textContent="";btn.disabled=true;btn.textContent="Mengirim...";
+  var pil=sel.value,label=POLL_OPSI.filter(function(o){return o.id===pil;})[0].label;
+  var sebelum=aktif(POLL_HASIL)?ambil().catch(function(){return null;}):Promise.resolve(null);
+  sebelum.then(function(c){
+    return fetch(POLL_VOTE,{method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:new URLSearchParams({jenis:"poling",pilihan:pil,label:label,waktu:new Date().toISOString()}).toString()
+    }).then(function(){
+      simpan(pil);
+      if(c)c[pil]=(c[pil]||0)+1;
+      $("f").hidden=true;tampil(c,pil,false);
+    });
+  }).catch(function(){
+    err.textContent="Gagal mengirim. Periksa koneksi internetmu lalu coba lagi.";
+    btn.disabled=false;btn.textContent="Kirim pilihanku";
+  });
+});
+
+$("lihat").addEventListener("click",function(){
+  var err=$("err");err.textContent="";
+  if(!aktif(POLL_HASIL)){err.textContent="Hasil poling belum tersedia.";return;}
+  ambil().then(function(c){tampil(c,baca(),false);})
+    .catch(function(){err.textContent="Hasil belum bisa dimuat. Coba lagi sebentar.";});
+});
+
+(function(){
+  if(location.hash==="#demo-poling"){
+    tampil({"gabung":42,"cocok-orang":58,"cocok-nama":21,"cocok-tgl":17,"py2027":34},"cocok-orang",true);
+    return;
+  }
+  var mine=baca();
+  if(mine&&aktif(POLL_HASIL)){
+    $("f").hidden=true;
+    ambil().then(function(c){tampil(c,mine,false);}).catch(function(){tampil(null,mine,false);});
+  }
+})();
+</script>
+</body>
+</html>
