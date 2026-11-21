@@ -48,6 +48,15 @@ button:hover{filter:brightness(1.08)}
 .cta{margin-top:16px;background:var(--soft);border-radius:14px;padding:14px}
 .cta p{margin:0 0 10px;font-size:.93rem}
 .cta a{display:inline-block;background:var(--gold);color:#12223F;font-weight:800;text-decoration:none;border-radius:10px;padding:10px 14px}
+.who{margin:0 0 4px;font-weight:700}
+.row{display:flex;align-items:flex-start;gap:14px;margin:12px 0}
+.row strong{display:block;font-size:1.05rem}
+.row p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.badge.sm{width:52px;height:52px;font-size:1.4rem;border-width:2px}
+.sec{margin:16px 0 0;font-weight:700;border-top:1px solid var(--line);padding-top:14px}
+.lock{margin-top:14px;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
+.lock strong{display:block;font-size:.92rem}
+.lock p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
 footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max-width:60ch;margin-inline:auto}
 </style>
 </head>
@@ -62,7 +71,7 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max
   <main class="grid">
     <section class="card" aria-labelledby="t-nama">
       <h2 id="t-nama">Bedah Nama</h2>
-      <p class="sub">Cukup nama lengkap. Tanggal lahir tidak diperlukan.</p>
+      <p class="sub">Dapatkan Expression dan Soul Urge. Tanggal lahir tidak diperlukan.</p>
       <form id="f-nama" novalidate>
         <label for="nama">Nama lengkap</label>
         <input id="nama" type="text" autocomplete="off" placeholder="Sesuai akta atau KTP">
@@ -75,7 +84,7 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max
 
     <section class="card" aria-labelledby="t-lahir">
       <h2 id="t-lahir">Bedah Tanggal Lahir</h2>
-      <p class="sub">Nama boleh dikosongkan atau pakai nama samaran.</p>
+      <p class="sub">Dapatkan Life Path dan Personal Year. Nama boleh dikosongkan atau samaran.</p>
       <form id="f-lahir" novalidate>
         <label for="alias">Nama panggilan (opsional)</label>
         <input id="alias" type="text" autocomplete="off" placeholder="Boleh nama samaran">
@@ -96,33 +105,58 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max
 <script>
 var LYNK = "https://lynk.id/gayuhsasmito";
 
-var NAMA = {
- 1:["Pelopor","Berani memulai dan memimpin. Mandiri, punya inisiatif, tapi perlu belajar mendengar."],
- 2:["Penyeimbang","Peka, kooperatif, dan pandai menjaga hubungan. Kekuatannya di kerja sama dan diplomasi."],
- 3:["Pengekspresi","Kreatif, hangat, dan mudah mencairkan suasana. Tantangannya menjaga fokus."],
- 4:["Pembangun","Disiplin, rapi, dan dapat diandalkan. Cocok menyusun sistem yang kokoh."],
- 5:["Penjelajah","Adaptif, suka perubahan dan pengalaman baru. Perlu komitmen agar tidak mudah bosan."],
- 6:["Pengayom","Peduli, bertanggung jawab, dan mengutamakan keluarga atau komunitas."],
- 7:["Pencari makna","Analitis, reflektif, dan haus pemahaman. Butuh ruang tenang untuk berpikir."],
- 8:["Pengelola","Berorientasi hasil, tegas, dan paham sumber daya. Belajar menyeimbangkan ambisi dan relasi."],
- 9:["Pemberi","Berjiwa luas dan peduli pada sesama. Belajar merelakan hal yang sudah selesai."],
- 11:["Penerang","Angka master. Intuitif dan inspiratif, mudah menangkap hal yang tak terlihat. Tekanan batin bisa besar bila tidak dikelola."],
- 22:["Pembangun besar","Angka master. Mampu mengubah visi besar menjadi kenyataan yang nyata dan berdampak."],
- 33:["Guru kasih","Angka master. Mengayomi dan membimbing dengan welas asih. Jaga agar tidak melupakan diri sendiri."]
+var EXPR = {
+ 1:["Pelopor","Berani memulai dan memimpin."],
+ 2:["Penyeimbang","Pandai bekerja sama dan menjaga hubungan."],
+ 3:["Pengekspresi","Kreatif dan mudah mencairkan suasana."],
+ 4:["Pembangun","Disiplin, rapi, dan dapat diandalkan."],
+ 5:["Penjelajah","Adaptif dan suka pengalaman baru."],
+ 6:["Pengayom","Peduli dan bertanggung jawab pada orang terdekat."],
+ 7:["Pencari makna","Analitis dan haus pemahaman."],
+ 8:["Pengelola","Berorientasi hasil dan paham mengelola sumber daya."],
+ 9:["Pemberi","Berjiwa luas dan peduli pada sesama."],
+ 11:["Penerang","Angka master. Intuitif dan menginspirasi."],
+ 22:["Pembangun besar","Angka master. Mampu mewujudkan visi besar."],
+ 33:["Guru kasih","Angka master. Membimbing dengan welas asih."]
 };
-var LAHIR = {
- 1:["Pemimpin","Jalan hidupmu tentang berdiri di kaki sendiri, memulai, dan memimpin. Belajar mengelola ego adalah kuncinya."],
- 2:["Penengah","Jalan hidupmu tentang kerja sama, kepekaan, dan perdamaian. Kekuatanmu ada di relasi yang tulus."],
- 3:["Pencipta","Jalan hidupmu tentang berekspresi, berkarya, dan menebar semangat lewat kata atau seni."],
- 4:["Penata","Jalan hidupmu tentang membangun fondasi lewat kerja konsisten, disiplin, dan kejujuran."],
- 5:["Pembaru","Jalan hidupmu tentang kebebasan, perubahan, dan belajar dari banyak pengalaman."],
- 6:["Penjaga","Jalan hidupmu tentang cinta, tanggung jawab, dan merawat orang-orang terdekat."],
- 7:["Pencari","Jalan hidupmu tentang menggali kebenaran, ilmu, dan kedalaman batin."],
- 8:["Pengelola","Jalan hidupmu tentang kekuatan, pencapaian, dan mengelola materi dengan bijak."],
- 9:["Pelayan","Jalan hidupmu tentang kemanusiaan, kedermawanan, dan memberi manfaat luas."],
- 11:["Penerang","Angka master. Jalan hidupmu tentang intuisi dan inspirasi. Banyak orang terbantu oleh kepekaanmu."],
- 22:["Arsitek","Angka master. Jalan hidupmu tentang mewujudkan visi besar menjadi karya yang bertahan lama."],
- 33:["Guru","Angka master. Jalan hidupmu tentang mengajar dan mengayomi dengan welas asih."]
+var SOUL = {
+ 1:["Mandiri","Di dalam hati, kamu ingin berdiri di kaki sendiri."],
+ 2:["Harmonis","Di dalam hati, kamu ingin hubungan yang damai dan merasa dibutuhkan."],
+ 3:["Ceria","Di dalam hati, kamu ingin berekspresi dan membawa keceriaan."],
+ 4:["Stabil","Di dalam hati, kamu ingin rasa aman dan hasil yang nyata."],
+ 5:["Bebas","Di dalam hati, kamu ingin bergerak bebas dan mencoba hal baru."],
+ 6:["Pengayom","Di dalam hati, kamu ingin merawat dan menciptakan rumah yang hangat."],
+ 7:["Pendalam","Di dalam hati, kamu ingin memahami hal yang dalam dan punya ruang sendiri."],
+ 8:["Berprestasi","Di dalam hati, kamu ingin berprestasi dan dihargai atas kerjamu."],
+ 9:["Pemberi","Di dalam hati, kamu ingin bermanfaat bagi banyak orang."],
+ 11:["Penerang","Angka master. Di dalam hati, kamu ingin menginspirasi orang lain."],
+ 22:["Pembangun besar","Angka master. Di dalam hati, kamu ingin membangun sesuatu yang bertahan lama."],
+ 33:["Guru kasih","Angka master. Di dalam hati, kamu ingin mengayomi dengan welas asih luas."]
+};
+var LP = {
+ 1:["Pemimpin","Jalan hidupmu tentang memimpin dan berdiri di kaki sendiri."],
+ 2:["Penengah","Jalan hidupmu tentang kerja sama dan kepekaan."],
+ 3:["Pencipta","Jalan hidupmu tentang berekspresi dan berkarya."],
+ 4:["Penata","Jalan hidupmu tentang membangun fondasi lewat kerja konsisten."],
+ 5:["Pembaru","Jalan hidupmu tentang kebebasan dan perubahan."],
+ 6:["Penjaga","Jalan hidupmu tentang cinta dan tanggung jawab."],
+ 7:["Pencari","Jalan hidupmu tentang menggali ilmu dan kedalaman batin."],
+ 8:["Pengelola","Jalan hidupmu tentang pencapaian dan mengelola materi."],
+ 9:["Pelayan","Jalan hidupmu tentang kemanusiaan dan memberi manfaat."],
+ 11:["Penerang","Angka master. Jalan hidupmu tentang intuisi dan inspirasi."],
+ 22:["Arsitek","Angka master. Jalan hidupmu tentang mewujudkan visi besar."],
+ 33:["Guru","Angka master. Jalan hidupmu tentang mengajar dengan welas asih."]
+};
+var PY = {
+ 1:["Awal baru","Waktu menanam benih dan berani memulai."],
+ 2:["Menyesuaikan","Tahun sabar, kerja sama, dan membangun hubungan."],
+ 3:["Berekspresi","Tahun kreatif, bersosialisasi, dan berbagi ide."],
+ 4:["Membangun fondasi","Tahun kerja rapi, disiplin, dan menata ulang."],
+ 5:["Perubahan","Tahun bergerak, peluang baru, dan fleksibel."],
+ 6:["Rumah dan relasi","Tahun tanggung jawab, keluarga, dan merawat."],
+ 7:["Refleksi","Tahun belajar, merenung, dan menajamkan batin."],
+ 8:["Panen hasil","Tahun karier, keuangan, dan pencapaian."],
+ 9:["Menutup siklus","Tahun melepas yang selesai dan bersiap mulai lagi."]
 };
 
 function reduce(n){
@@ -131,31 +165,49 @@ function reduce(n){
   }
   return n;
 }
-function letterValue(ch){
-  var i = ch.charCodeAt(0)-96; // a=1
-  return ((i-1)%9)+1;
+function reduce9(n){
+  while(n>9){
+    n = String(n).split("").reduce(function(a,b){return a+Number(b)},0);
+  }
+  return n;
 }
-function expression(name){
-  var clean = name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"");
+function cleanName(name){
+  return name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"");
+}
+function letterValue(ch){
+  return ((ch.charCodeAt(0)-97)%9)+1;
+}
+function nameNumbers(name){
+  var clean = cleanName(name);
   if(clean.length<2) return null;
-  var sum=0;
-  for(var i=0;i<clean.length;i++) sum+=letterValue(clean[i]);
-  return reduce(sum);
+  var all=0, vow=0, i, ch;
+  for(i=0;i<clean.length;i++){
+    ch=clean[i];
+    all+=letterValue(ch);
+    if("aeiou".indexOf(ch)>-1) vow+=letterValue(ch);
+  }
+  return {expr:reduce(all), soul:vow>0?reduce(vow):null};
 }
 function lifePath(d,m,y){
   return reduce(reduce(d)+reduce(m)+reduce(y));
 }
+function personalYear(d,m,year){
+  return reduce9(reduce9(d)+reduce9(m)+reduce9(year));
+}
 function esc(s){
   return s.replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});
 }
-function render(el, n, data, label, who, ctaText){
-  var d = data[n];
-  el.innerHTML =
-    '<div class="num"><div class="badge" aria-hidden="true">'+n+'</div>'+
-    '<div><strong>'+label+' '+n+': '+d[0]+'</strong><span>'+who+'</span></div></div>'+
-    '<p>'+d[1]+'</p>'+
-    '<div class="cta"><p>'+ctaText+'</p><a href="'+LYNK+'" target="_blank" rel="noopener">Lihat versi lengkap</a></div>';
-  el.hidden=false;
+function row(n, map, label, small){
+  var d=map[n];
+  return '<div class="row"><div class="badge'+(small?' sm':'')+'" aria-hidden="true">'+n+'</div>'+
+    '<div><strong>'+label+': '+d[0]+'</strong><p>'+d[1]+'</p></div></div>';
+}
+function teaser(items, text){
+  return '<div class="lock"><strong>Belum terlihat di sini</strong><p>'+items+'</p></div>'+
+    '<div class="cta"><p>'+text+'</p><a href="'+LYNK+'" target="_blank" rel="noopener">Lihat versi lengkap</a></div>';
+}
+function show(el, html){
+  el.innerHTML=html; el.hidden=false;
   el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
@@ -164,11 +216,15 @@ document.getElementById("f-nama").addEventListener("submit",function(e){
   var v=document.getElementById("nama").value.trim();
   var err=document.getElementById("e-nama");
   var out=document.getElementById("r-nama");
-  var n=expression(v);
-  if(!n){err.textContent="Isi nama lengkap dengan huruf, minimal 2 huruf.";out.hidden=true;return;}
+  var r=nameNumbers(v);
+  if(!r){err.textContent="Isi nama lengkap dengan huruf, minimal 2 huruf.";out.hidden=true;return;}
   err.textContent="";
-  render(out,n,NAMA,"Angka nama",esc(v),
-    "Ini baru satu angka inti. Versi lengkap membedah makna nama secara lebih dalam, termasuk kekuatan dan tantangannya.");
+  var html='<p class="who">'+esc(v)+'</p>'+
+    row(r.expr,EXPR,"Expression")+
+    (r.soul?row(r.soul,SOUL,"Soul Urge"):"")+
+    teaser("Kekuatan utama, tantangan yang sering muncul, dan bagaimana kedua angkamu saling memengaruhi.",
+           "Ini baru gambaran singkat. Versi lengkap membacanya lebih dalam dan praktis.");
+  show(out,html);
 });
 
 document.getElementById("f-lahir").addEventListener("submit",function(e){
@@ -180,9 +236,15 @@ document.getElementById("f-lahir").addEventListener("submit",function(e){
   if(!tgl){err.textContent="Pilih tanggal lahir terlebih dahulu.";out.hidden=true;return;}
   var p=tgl.split("-").map(Number);
   err.textContent="";
-  var n=lifePath(p[2],p[1],p[0]);
-  render(out,n,LAHIR,"Life Path",alias?esc(alias):"Hasil tanggal lahirmu",
-    "Life Path hanyalah satu bagian. Versi lengkap membahas siklus dan arah tahunmu secara lebih luas.");
+  var yr=new Date().getFullYear();
+  var html='<p class="who">'+(alias?esc(alias):"Hasil tanggal lahirmu")+'</p>'+
+    row(lifePath(p[2],p[1],p[0]),LP,"Life Path")+
+    '<p class="sec">Siklus tahunmu</p>'+
+    row(personalYear(p[2],p[1],yr),PY,"Tahun "+yr,true)+
+    row(personalYear(p[2],p[1],yr+1),PY,"Tahun "+(yr+1),true)+
+    teaser("Ritme tahunmu secara utuh: kapan waktu melaju, kapan menahan diri, dan apa yang perlu disiapkan.",
+           "Ini baru gambaran singkat. Versi lengkap membahas siklusmu lebih luas.");
+  show(out,html);
 });
 
 document.getElementById("tgl").max = new Date().toISOString().split("T")[0];
