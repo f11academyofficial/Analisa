@@ -62,6 +62,19 @@ button:hover{filter:brightness(1.08)}
 @media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}
 .tipe{display:inline-block;background:var(--soft);border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px;font-weight:700;margin:4px 0}
 footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max-width:60ch;margin-inline:auto}
+
+.faq h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.35rem;margin:0 0 4px}
+.faq h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.05rem;margin:22px 0 8px}
+.faq details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 14px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.3rem;line-height:1;color:var(--brand)}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
+.faq details p,.faq details ul{margin:0;padding:0 14px 14px;color:var(--muted);font-size:.95rem}
+.faq details ul{padding-left:2.2em}
+.faq .updated{margin:14px 0 0;color:var(--muted);font-size:.82rem}
+footer a{color:var(--brand);font-weight:700}
 </style>
 </head>
 <body>
@@ -190,8 +203,63 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max
     </section>
   </main>
 
+  <section class="card wide faq" id="faq" aria-labelledby="t-faq" style="margin-top:18px">
+    <h2 id="t-faq">FAQ Privasi dan Kebijakan Penggunaan</h2>
+    <p class="sub">Jawaban singkat tentang data kamu dan cara memakai halaman ini.</p>
+
+    <h3>Privasi</h3>
+    <details>
+      <summary>Apakah nama dan tanggal lahir saya disimpan?</summary>
+      <p>Tidak. Nama dan tanggal lahir yang kamu isi hanya diproses di browser perangkatmu untuk menampilkan hasil. Halaman ini tidak mengirimkannya ke server, tidak menyimpannya di database, dan tidak memakai cookie atau penyimpanan browser untuk menyimpan isianmu. Saat halaman ditutup atau dimuat ulang, isian dan hasilnya hilang.</p>
+    </details>
+    <details>
+      <summary>Apakah saya perlu daftar atau membuat akun?</summary>
+      <p>Tidak perlu. Semua analisa gratis di halaman ini bisa dipakai langsung tanpa daftar, tanpa login, dan tanpa email atau nomor WhatsApp.</p>
+    </details>
+    <details>
+      <summary>Apakah ada pihak lain yang bisa melihat data saya?</summary>
+      <p>Isianmu tidak dikirim ke pihak mana pun oleh halaman ini. Ada dua hal teknis yang perlu kamu ketahui: halaman ini dimuat dari layanan hosting (GitHub Pages) yang bisa mencatat kunjungan seperti umumnya situs web, dan tampilan huruf dimuat dari Google Fonts. Keduanya tidak menerima nama atau tanggal lahir yang kamu ketik.</p>
+    </details>
+    <details>
+      <summary>Bagaimana kalau saya klik tombol menuju versi lengkap?</summary>
+      <p>Tombol itu membuka halaman lain di Lynk.id. Di sana berlaku aturan dan kebijakan privasi Lynk.id serta penjual produknya. Data yang kamu isi di halaman analisa ini tidak otomatis ikut terbawa.</p>
+    </details>
+    <details>
+      <summary>Apakah aman memasukkan nama anak atau orang lain?</summary>
+      <p>Karena tidak ada data yang dikirim atau disimpan, memasukkan nama atau tanggal lahir orang lain tidak meninggalkan jejak di halaman ini. Meski begitu, sebaiknya kamu tetap meminta izin lebih dulu bila ingin menganalisa orang dewasa lain, dan berhati-hati membagikan hasilnya ke publik.</p>
+    </details>
+
+    <h3>Kebijakan penggunaan</h3>
+    <details>
+      <summary>Apakah hasil analisa ini ramalan atau kepastian?</summary>
+      <p>Bukan. Hasilnya berupa bahan refleksi diri berdasarkan hitungan numerologi. Hasil ini bukan ramalan, bukan diagnosis, dan bukan pengganti nasihat profesional di bidang kesehatan, hukum, keuangan, atau psikologi.</p>
+    </details>
+    <details>
+      <summary>Boleh dipakai untuk mengambil keputusan penting?</summary>
+      <p>Sebaiknya jangan dijadikan satu-satunya dasar untuk keputusan besar seperti menikah, bercerai, berhenti kerja, investasi, atau urusan kesehatan. Pakai hasilnya sebagai bahan renungan, lalu pertimbangkan bersama fakta, orang terdekat, dan tenaga ahli yang relevan.</p>
+    </details>
+    <details>
+      <summary>Apa yang boleh dan tidak boleh dilakukan di halaman ini?</summary>
+      <ul>
+        <li>Boleh dipakai gratis untuk keperluan pribadi dan berbagi tautan halaman.</li>
+        <li>Tidak boleh dipakai untuk menghakimi, menekan, atau mendiskriminasi seseorang berdasarkan hasilnya, misalnya dalam urusan rekrutmen atau hubungan.</li>
+        <li>Tidak boleh menyalin atau menjual ulang halaman, tulisan, dan gambar maskot tanpa izin tertulis.</li>
+        <li>Tidak boleh mengganggu atau menyalahgunakan halaman secara teknis.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Apakah hasilnya selalu sama dan akurat?</summary>
+      <p>Perhitungannya bersifat tetap: nama dan tanggal yang sama akan menghasilkan angka yang sama. Namun ejaan nama yang berbeda, misalnya dengan atau tanpa nama belakang, bisa memberi angka berbeda. Kami berusaha menjaga ketepatan hitungan, tetapi tidak menjamin hasilnya cocok untuk setiap orang.</p>
+    </details>
+    <details>
+      <summary>Apakah isi halaman bisa berubah?</summary>
+      <p>Bisa. Fitur, teks, dan ketentuan di halaman ini dapat diperbarui sewaktu-waktu. Versi yang tampil saat kamu membuka halaman adalah versi yang berlaku.</p>
+    </details>
+    <p class="updated">Terakhir diperbarui: 28 November 2026</p>
+  </section>
+
   <footer>
-    Perhitungan berjalan di perangkatmu dan data yang kamu isi tidak dikirim ke mana pun. Hasilnya bahan refleksi diri, bukan ramalan atau kepastian.
+    Perhitungan berjalan di perangkatmu dan data yang kamu isi tidak dikirim ke mana pun. Hasilnya bahan refleksi diri, bukan ramalan atau kepastian. <a href="#faq">Baca FAQ privasi dan kebijakan penggunaan</a>.
   </footer>
 </div>
 
