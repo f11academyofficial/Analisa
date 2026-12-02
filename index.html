@@ -75,6 +75,19 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;max
 .faq details ul{padding-left:2.2em}
 .faq .updated{margin:14px 0 0;color:var(--muted);font-size:.82rem}
 footer a{color:var(--brand);font-weight:700}
+.arti{background:var(--soft);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0 14px}
+.arti strong{display:block;margin-bottom:4px}
+.arti .kw{margin:4px 0;font-size:.95rem}
+.arti .doa{margin:8px 0 0;font-size:.95rem;color:var(--muted)}
+.cta .pilih{font-weight:700}
+.cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btns a{flex:1 1 210px;text-align:center}
+.cta .btns a.alt{background:transparent;border:2px solid var(--gold);color:var(--ink);padding:8px 14px}
+.kopi-wrap{margin:22px 0 6px}
+.kopi-wrap p{margin:0 0 10px}
+a.kopi{display:inline-block;background:var(--gold);color:#12223F;font-weight:800;text-decoration:none;border-radius:10px;padding:11px 18px}
+footer a.kopi{color:#12223F}
+.copy{margin:16px 0 0}
 </style>
 </head>
 <body>
@@ -252,19 +265,166 @@ footer a{color:var(--brand);font-weight:700}
       <p>Perhitungannya bersifat tetap: nama dan tanggal yang sama akan menghasilkan angka yang sama. Namun ejaan nama yang berbeda, misalnya dengan atau tanpa nama belakang, bisa memberi angka berbeda. Kami berusaha menjaga ketepatan hitungan, tetapi tidak menjamin hasilnya cocok untuk setiap orang.</p>
     </details>
     <details>
+      <summary>Dari mana arti nama ditampilkan, dan seberapa pasti?</summary>
+      <p>Arti nama diambil dari kamus kata nama Jawa dan Indonesia yang umum, lalu dicocokkan per kata di namamu. Makna bisa berbeda menurut daerah dan keluarga, dan kata yang belum ada di kamus tidak ditampilkan artinya. Anggap ini bahan renungan, bukan tafsir tunggal. Doa orang tuamu saat memberi nama tetap yang paling utama.</p>
+    </details>
+    <details>
       <summary>Apakah isi halaman bisa berubah?</summary>
       <p>Bisa. Fitur, teks, dan ketentuan di halaman ini dapat diperbarui sewaktu-waktu. Versi yang tampil saat kamu membuka halaman adalah versi yang berlaku.</p>
     </details>
-    <p class="updated">Terakhir diperbarui: 28 November 2026</p>
+    <p class="updated">Terakhir diperbarui: 2 Desember 2026</p>
   </section>
 
   <footer>
     Perhitungan berjalan di perangkatmu dan data yang kamu isi tidak dikirim ke mana pun. Hasilnya bahan refleksi diri, bukan ramalan atau kepastian. <a href="#faq">Baca FAQ privasi dan kebijakan penggunaan</a>.
+    <div class="kopi-wrap">
+      <p>Analisa ini gratis. Kalau bermanfaat, boleh traktir kopi.</p>
+      <a class="kopi" href="https://lynk.id/gayuhsasmito/s/kn93gvj1x753" target="_blank" rel="noopener">Traktir kopi</a>
+    </div>
+    <p class="copy">Copyright &copy; 2026 <a href="https://lynk.id/gayuhsasmito" target="_blank" rel="noopener">F11 Academy</a></p>
   </footer>
 </div>
 
 <script>
 var LYNK = "https://lynk.id/gayuhsasmito";
+
+var PERSONAL = "https://lynk.id/gayuhsasmito/9kjev5kz1e11";
+var PASANGAN = "https://lynk.id/gayuhsasmito/7rz7vm53jq0d";
+
+var ARTI = {
+gayuh:["meraih, menggapai","cita-cita yang terus dikejar"],
+sasmito:["pertanda, isyarat, petunjuk","kepekaan membaca tanda dan situasi"],
+sasmita:["pertanda, isyarat, petunjuk","kepekaan membaca tanda dan situasi"],
+adi:["luhur, indah, utama","pribadi yang unggul dan terhormat"],
+agung:["besar, mulia","jiwa yang besar dan lapang"],
+aji:["berharga, bernilai","pribadi yang dihargai"],
+anggara:["Mars, hari Selasa; tegas","keberanian dan ketegasan"],
+arya:["bangsawan, ksatria","kehormatan dan keberanian"],
+bagas:["sehat, kuat","raga dan jiwa yang kokoh"],
+bagus:["baik, elok","budi dan rupa yang baik"],
+bayu:["angin, tenaga","gerak lincah dan penuh daya"],
+bintang:["bintang","cahaya yang menjadi panutan"],
+budi:["akal dan perangai","kebijaksanaan dan akhlak"],
+cahya:["cahaya","pembawa terang bagi sekitar"],
+cahyo:["cahaya","pembawa terang bagi sekitar"],
+candra:["bulan","ketenangan dan keindahan"],
+catur:["empat","kemantapan dan keseimbangan"],
+cipto:["cipta, daya pikir","kreativitas"],
+damar:["pelita, lampu","penerang jalan orang lain"],
+dewi:["dewi, perempuan mulia","keanggunan dan kemuliaan"],
+dian:["pelita","cahaya kecil yang menuntun"],
+dwi:["dua","keseimbangan dan kebersamaan"],
+eko:["satu, tunggal","tekad yang fokus"],
+eka:["satu, tunggal","tekad yang fokus"],
+endah:["indah","keindahan lahir dan batin"],
+fajar:["fajar, awal pagi","harapan dan awal yang baru"],
+galih:["inti kayu, hati","keteguhan dan kekuatan batin"],
+guntur:["petir","kekuatan yang menggema"],
+hadi:["baik, tuntunan","pembawa petunjuk yang baik"],
+handoko:["bersenjata, perkasa","kesiapan dan keberanian"],
+hartono:["harta, kemakmuran","kecukupan dan kesejahteraan"],
+harsa:["gembira, kehendak","kebahagiaan dan niat yang kuat"],
+indah:["indah","keindahan yang menenangkan"],
+jagad:["dunia, alam semesta","wawasan yang luas"],
+jati:["sejati, kayu jati","keaslian dan keteguhan"],
+joko:["jejaka, pemuda","semangat muda"],
+kartika:["bintang","cahaya yang menuntun"],
+kusuma:["bunga","keharuman nama dan budi"],
+laksmi:["keberuntungan, kemakmuran","rezeki dan keberkahan"],
+lintang:["bintang","cita-cita yang tinggi"],
+mukti:["makmur, sejahtera","hidup berkecukupan"],
+ning:["bening, jernih","kejernihan hati"],
+nugroho:["anugerah, karunia","hidup yang penuh berkah"],
+nugraha:["anugerah, karunia","hidup yang penuh berkah"],
+nur:["cahaya","petunjuk yang menerangi"],
+nurul:["cahaya (dari)","petunjuk yang menerangi"],
+panca:["lima","keseimbangan unsur kehidupan"],
+panji:["bendera, panji","pembawa kehormatan"],
+pambudi:["pengasuh budi","pembawa kebijaksanaan"],
+pratama:["pertama, utama","pelopor yang unggul"],
+prasetyo:["setia, teguh janji","kejujuran dan kesetiaan"],
+purnomo:["purnama, sempurna","kelengkapan dan kematangan"],
+putra:["anak laki-laki","penerus yang dibanggakan"],
+putri:["anak perempuan","anak yang dikasihi"],
+rahayu:["selamat, sejahtera","hidup yang tenteram dan selamat"],
+raharjo:["selamat, sejahtera","hidup yang tenteram dan selamat"],
+ratna:["permata","pribadi yang berharga"],
+retno:["permata","pribadi yang berharga"],
+sekar:["bunga","keindahan dan keharuman"],
+sari:["inti, sari, bunga","pribadi yang berisi dan harum namanya"],
+santoso:["tenteram, kuat","ketenangan dan kekuatan"],
+setiawan:["setia","kesetiaan dan ketulusan"],
+setyo:["setia","kesetiaan pada janji dan kebenaran"],
+slamet:["selamat","perlindungan dan keselamatan"],
+sri:["cahaya, kemuliaan, kemakmuran","kemuliaan dan rezeki"],
+sugeng:["selamat, sehat","kesehatan dan keselamatan"],
+suryo:["matahari","semangat dan energi yang menghidupi"],
+surya:["matahari","semangat dan energi yang menghidupi"],
+tejo:["cahaya, sinar","wibawa dan terang"],
+tri:["tiga","kelengkapan cipta, rasa, karsa"],
+trisno:["cinta, kasih","kasih sayang"],
+tunggal:["satu, tunggal","keteguhan dan kemandirian"],
+utama:["terbaik, mulia","akhlak yang unggul"],
+utomo:["utama, unggul","teladan yang baik"],
+wahyu:["anugerah, ilham","petunjuk dan karunia"],
+wening:["jernih, bening","batin yang tenang"],
+wibowo:["berwibawa","kepemimpinan yang disegani"],
+widi:["Tuhan, takdir","keyakinan dan penyerahan diri"],
+widodo:["selamat, sentosa","hidup yang aman dan sentosa"],
+wijaya:["menang, jaya","kemenangan dan keberhasilan"],
+wulan:["bulan","ketenangan dan keindahan"],
+yekti:["sungguh, nyata","kesungguhan dan kejujuran"],
+yoga:["laku, tapa; baik","kesungguhan dalam berusaha"],
+yuda:["perang, perjuangan","semangat juang"],
+ayu:["cantik, elok","kecantikan lahir dan batin"],
+agus:["bagus, tampan","budi dan rupa yang baik"],
+bambang:["ksatria","keberanian dan kesatriaan"],
+lestari:["abadi, terjaga","keberlangsungan dan ketahanan"],
+kurniawan:["pemberian, anugerah","hidup yang penuh karunia"],
+saputra:["anak, putra","penerus yang dibanggakan"],
+hidayat:["petunjuk","dibimbing ke jalan yang benar"],
+rahmat:["kasih sayang Tuhan","hidup dalam kasih dan rahmat"],
+rizki:["rezeki","kecukupan dan berkah"],
+ilham:["inspirasi, petunjuk","pikiran yang tercerahkan"],
+pangestu:["restu","hidup dalam doa dan restu"],
+wicaksono:["bijaksana","kebijaksanaan dan kehati-hatian"],
+bhakti:["bakti, pengabdian","ketulusan mengabdi"],
+bakti:["bakti, pengabdian","ketulusan mengabdi"],
+nirwana:["surga, ketenteraman","kedamaian batin"],
+fino:["halus, baik","kelembutan dan kebaikan"],
+muhammad:["yang terpuji","pribadi yang terpuji"],
+ahmad:["yang paling terpuji","pribadi yang terpuji"],
+abdul:["hamba (dari)","kerendahan hati"],
+siti:["nona, perempuan terhormat","kehormatan dan kelembutan"],
+aisyah:["hidup, sejahtera","hidup yang sejahtera"]
+};
+
+function arti(name, quiet){
+  var parts = name.split(/\s+/).filter(Boolean);
+  var found = [], seen = {}, total = 0, i, w;
+  for(i=0;i<parts.length;i++){
+    w = cleanName(parts[i]);
+    if(!w) continue;
+    total++;
+    if(ARTI[w] && !seen[w]){ seen[w]=1; found.push(w); }
+  }
+  var first = esc(parts[0]||"");
+  if(!found.length){
+    if(quiet) return "";
+    return '<div class="arti"><strong>Arti nama '+first+'</strong><p class="kw">Kata dalam nama ini belum ada di kamus kami. Arti yang paling bermakna tetap doa keluarga saat memberi nama.</p></div>';
+  }
+  var h = '<div class="arti"><strong>Arti nama '+first+'</strong>';
+  var doa = [];
+  for(i=0;i<found.length;i++){
+    w = found[i];
+    h += '<p class="kw"><b>'+esc(w.charAt(0).toUpperCase()+w.slice(1))+':</b> '+esc(ARTI[w][0])+'</p>';
+    doa.push(ARTI[w][1]);
+  }
+  h += '<p class="doa">Jika dirangkai, nama ini membawa harapan: '+esc(doa.join("; "))+'.';
+  if(found.length<total) h += ' Kata lainnya belum ada di kamus kami.';
+  h += '</p></div>';
+  return h;
+}
 
 var EXPR = {
  1:["Pelopor","Berani memulai dan memimpin."],
@@ -365,7 +525,9 @@ function row(n, map, label, small){
 }
 function teaser(items, text){
   return '<div class="lock"><strong>Belum terlihat di sini</strong><p>'+items+'</p></div>'+
-    '<div class="cta"><p>'+text+'</p><a href="'+LYNK+'" target="_blank" rel="noopener">Lihat versi lengkap</a></div>';
+    '<div class="cta"><p>'+text+'</p><p class="pilih">Pilih versi lengkapnya:</p><div class="btns">'+
+    '<a href="'+PERSONAL+'" target="_blank" rel="noopener">Blueprint Personal Lengkap</a>'+
+    '<a class="alt" href="'+PASANGAN+'" target="_blank" rel="noopener">Blueprint Pasangan Lengkap</a></div></div>';
 }
 function show(el, html){
   el.innerHTML=html; el.hidden=false;
@@ -381,6 +543,7 @@ document.getElementById("f-nama").addEventListener("submit",function(e){
   if(!r){err.textContent="Isi nama lengkap dengan huruf, minimal 2 huruf.";out.hidden=true;return;}
   err.textContent="";
   var html='<p class="who">'+esc(v)+'</p>'+
+    arti(v)+
     row(r.expr,EXPR,"Expression")+
     (r.soul?row(r.soul,SOUL,"Soul Urge"):"")+
     teaser("Kekuatan utama, tantangan yang sering muncul, dan bagaimana kedua angkamu saling memengaruhi.",
@@ -399,6 +562,7 @@ document.getElementById("f-lahir").addEventListener("submit",function(e){
   err.textContent="";
   var yr=new Date().getFullYear();
   var html='<p class="who">'+(alias?esc(alias):"Hasil tanggal lahirmu")+'</p>'+
+    (alias?arti(alias,true):"")+
     row(lifePath(p[2],p[1],p[0]),LP,"Life Path")+
     '<p class="sec">Siklus tahunmu</p>'+
     row(personalYear(p[2],p[1],yr),PY,"Tahun "+yr,true)+
@@ -434,6 +598,7 @@ document.getElementById("f-cocok").addEventListener("submit",function(e){
   }
   var fa=esc(a.split(/\s+/)[0]), fb=esc(b.split(/\s+/)[0]);
   var html='<p class="who">'+esc(a)+' dan '+esc(b)+'</p>'+
+    arti(a)+arti(b)+
     row(ea,EXPR,"Expression "+fa)+
     row(eb,EXPR,"Expression "+fb)+
     '<p class="sec">Hubungan kalian</p>'+
@@ -464,6 +629,7 @@ document.getElementById("f-cocok2").addEventListener("submit",function(e){
   var rel=reduce(la+lb), h=hubungan(la,lb);
   var n1=a1?esc(a1):"Orang pertama", n2=a2?esc(a2):"Orang kedua";
   var html='<p class="who">'+n1+' dan '+n2+'</p>'+
+    (a1?arti(a1,true):"")+(a2?arti(a2,true):"")+
     row(la,LP2,"Life Path "+n1)+
     row(lb,LP2,"Life Path "+n2)+
     '<p class="sec">Hubungan kalian</p>'+
@@ -488,6 +654,7 @@ $g("f-gabung").addEventListener("submit",function(e){
   err.textContent="";
   var p=tgl.split("-").map(Number), yr=new Date().getFullYear();
   var html='<p class="who">'+esc(nama)+'</p>'+
+    arti(nama)+
     row(n.expr,EXPR,"Expression")+
     (n.soul?row(n.soul,SOUL,"Soul Urge"):"")+
     row(lifePath(p[2],p[1],p[0]),LP,"Life Path")+
@@ -513,6 +680,7 @@ $g("f-gabung2").addEventListener("submit",function(e){
   var hn=hubungan(na.expr,nb.expr), hl=hubungan(la,lb);
   var fa=esc(a.split(/\s+/)[0]), fb=esc(b.split(/\s+/)[0]);
   var html='<p class="who">'+esc(a)+' dan '+esc(b)+'</p>'+
+    arti(a)+arti(b)+
     row(na.expr,EXPR,"Expression "+fa,true)+
     row(la,LP2,"Life Path "+fa,true)+
     row(nb.expr,EXPR,"Expression "+fb,true)+
